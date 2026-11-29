@@ -17,14 +17,6 @@
 </script>
 <title>hey, so i think you like usagi..</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23fbf5ec'/%3E%3Cellipse cx='15' cy='12' rx='3.2' ry='9' fill='%23f5e39c' stroke='%23453327' stroke-width='2'/%3E%3Cellipse cx='25' cy='12' rx='3.2' ry='9' fill='%23f5e39c' stroke='%23453327' stroke-width='2'/%3E%3Ccircle cx='20' cy='26' r='10' fill='%23f5e39c' stroke='%23453327' stroke-width='2'/%3E%3C/svg%3E">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
 <style>
 :root {
   color-scheme: light;
@@ -34,7 +26,6 @@
   --focus: #925b36;
   --hover: #eee5d9;
   --muted: #756456;
-  --mark: #413024;
   --cloth: #ddcbb2;
   --control: rgba(251, 245, 236, .84);
   --gap: clamp(7px, .66vw, 13px);
@@ -49,7 +40,6 @@
   --focus: #b4d9fa;
   --edge: #526276;
   --hover: #293546;
-  --mark: #425c75;
   --muted: #a0afbf;
   --cloth: #303e50;
   --control: rgba(18, 29, 43, .84);
@@ -110,7 +100,7 @@ button:focus-visible, #stage:focus-visible {
   transition: filter .35s ease;
 }
 :root[data-theme=dark] #room-bg {
-  filter: brightness(.42) saturate(.75) hue-rotate(190deg);
+  filter: brightness(.44) saturate(.72) hue-rotate(195deg);
 }
 #scene {
   display: block;
@@ -119,12 +109,13 @@ button:focus-visible, #stage:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 1;
+  transition: filter .35s ease;
 }
-#stage:not([data-ready=true]) #scene {
-  opacity: 0;
+:root[data-theme=dark] #scene {
+  filter: brightness(.78) saturate(.88) hue-rotate(355deg);
 }
-#stage[data-over=true] { cursor: none; }
-#stage[data-pressed=true] { cursor: none; }
+#stage:not([data-ready=true]) #scene { opacity: 0; }
+#stage[data-over=true], #stage[data-pressed=true] { cursor: none; }
 #hand-layer {
   position: absolute;
   inset: 0;
@@ -136,17 +127,19 @@ button:focus-visible, #stage:focus-visible {
   position: absolute;
   left: 0;
   top: 0;
-  width: clamp(110px, 16vw, 230px);
+  width: clamp(150px, 21vw, 310px);
   height: auto;
-  transform-origin: 42% 28%;
+  transform-origin: 28% 36%;
   opacity: 0;
-  transition: opacity .16s ease;
-  filter: drop-shadow(0 10px 18px rgba(35, 22, 12, .22));
+  transition: opacity .16s ease, filter .35s ease;
+  filter: drop-shadow(0 12px 18px rgba(55, 35, 18, .18));
+  -webkit-mask-image: radial-gradient(ellipse 82% 82% at 36% 42%, #000 58%, transparent 94%);
+  mask-image: radial-gradient(ellipse 82% 82% at 36% 42%, #000 58%, transparent 94%);
   will-change: transform, opacity;
 }
 #hand-sprite.visible { opacity: 1; }
 :root[data-theme=dark] #hand-sprite {
-  filter: brightness(.82) contrast(1.04) drop-shadow(0 10px 18px rgba(0, 0, 0, .45));
+  filter: brightness(.78) saturate(.86) drop-shadow(0 12px 18px rgba(0, 0, 0, .42));
 }
 #fx-layer {
   position: absolute;
@@ -166,17 +159,6 @@ button:focus-visible, #stage:focus-visible {
   0% { opacity: 0; transform: translate(-50%, 0) scale(.6) rotate(-8deg); }
   18% { opacity: 1; transform: translate(-50%, -14px) scale(1.1) rotate(6deg); }
   100% { opacity: 0; transform: translate(-50%, -74px) scale(.85) rotate(-6deg); }
-}
-#loading-badge {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  font-weight: 600;
-  font-size: .95rem;
-  color: var(--ink);
-  pointer-events: none;
 }
 #usagi-egg {
   position: absolute;
@@ -382,13 +364,12 @@ button:focus-visible, #stage:focus-visible {
     </button>
 
     <div id="stage" tabindex="0" aria-keyshortcuts="Space Enter B" role="group" aria-label="Pet Usagi" aria-describedby="gesture">
-      <img id="room-bg" src="assets/room.avif" alt="" aria-hidden="true">
+      <img id="room-bg" src="assets/room.jpg" alt="" aria-hidden="true">
       <canvas id="scene" aria-hidden="true"></canvas>
       <div id="fx-layer" aria-hidden="true"></div>
       <div id="hand-layer" aria-hidden="true">
-        <img id="hand-sprite" src="assets/hand-slim.avif" alt="">
+        <img id="hand-sprite" src="assets/hand.png" alt="">
       </div>
-      <div id="loading-badge">waking up usagi...</div>
       <div id="usagi-egg" role="status" aria-live="polite">una!!</div>
       <div id="pet-counter" aria-live="polite">pets: <span id="pet-count">0</span></div>
     </div>
@@ -424,6 +405,6 @@ button:focus-visible, #stage:focus-visible {
   <p id="gesture" class="sr">Stroke Usagi's head or ears to pet them. On a keyboard, press Space to pet and B to boop.</p>
 </main>
 
-<script type="module" src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
