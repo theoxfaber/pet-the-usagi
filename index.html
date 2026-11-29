@@ -127,14 +127,12 @@ button:focus-visible, #stage:focus-visible {
   position: absolute;
   left: 0;
   top: 0;
-  width: clamp(150px, 21vw, 310px);
+  width: clamp(130px, 18vw, 270px);
   height: auto;
-  transform-origin: 28% 36%;
+  transform-origin: 42% 28%;
   opacity: 0;
-  transition: opacity .16s ease, filter .35s ease;
-  filter: drop-shadow(0 12px 18px rgba(55, 35, 18, .18));
-  -webkit-mask-image: radial-gradient(ellipse 82% 82% at 36% 42%, #000 58%, transparent 94%);
-  mask-image: radial-gradient(ellipse 82% 82% at 36% 42%, #000 58%, transparent 94%);
+  transition: opacity .15s ease, filter .35s ease;
+  filter: drop-shadow(0 12px 18px rgba(38, 24, 12, .24));
   will-change: transform, opacity;
 }
 #hand-sprite.visible { opacity: 1; }
@@ -363,19 +361,19 @@ button:focus-visible, #stage:focus-visible {
       <svg viewBox="0 0 24 24" aria-hidden="true"><use class="moon" href="#moon"/><use class="sun" href="#sun"/></svg>
     </button>
 
-    <div id="stage" tabindex="0" aria-keyshortcuts="Space Enter B" role="group" aria-label="Pet Usagi" aria-describedby="gesture">
-      <img id="room-bg" src="assets/room.jpg" alt="" aria-hidden="true">
+    <div id="stage" tabindex="0" aria-keyshortcuts="Space Enter T B" role="group" aria-label="Pet Usagi" aria-describedby="gesture">
+      <img id="room-bg" src="assets/room.avif" alt="" aria-hidden="true">
       <canvas id="scene" aria-hidden="true"></canvas>
       <div id="fx-layer" aria-hidden="true"></div>
       <div id="hand-layer" aria-hidden="true">
-        <img id="hand-sprite" src="assets/hand.png" alt="">
+        <img id="hand-sprite" src="assets/hand-slim.avif" alt="">
       </div>
       <div id="usagi-egg" role="status" aria-live="polite">una!!</div>
       <div id="pet-counter" aria-live="polite">pets: <span id="pet-count">0</span></div>
     </div>
 
     <div class="toolbar">
-      <span class="hint-pill">stroke usagi's head or ears to pet · press Space to pet · B to boop</span>
+      <span class="hint-pill">stroke usagi's head/cheeks or grab &amp; pull the ears · Space to pet · T to twitch ears</span>
       <div class="tools">
         <button id="proportions-toggle" class="icon-button" aria-label="Adjust Usagi size and chonk" aria-expanded="false" aria-controls="proportions-panel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#adjust"/></svg>
